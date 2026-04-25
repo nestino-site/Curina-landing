@@ -21,9 +21,9 @@ export const proposalBrands: Record<string, ProposalBrand> = {
       "A focused proposal on how Curina can deepen inter-stay memory, drive high-trust growth, and preserve Le Collectionist's luxury frame.",
     bodyLine:
       "This one-page narrative maps the flow from guest-shared context to careful scoring, human delivery, and measurable operating outcomes.",
-    contactName: "Your Name",
+    contactName: "Mosiho",
     contactTitle: "Founder, Curina",
-    contactEmail: "you@example.com",
+    contactEmail: "Mustafahosseini76@gmail.com",
     calLink: "https://cal.com/your-handle",
   },
 };

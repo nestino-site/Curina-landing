@@ -38,15 +38,15 @@ const qualificationSignals = [
 ];
 
 const benchmarkRows = [
-  ["Paid / OTA route", "EUR 6k-EUR 9k", "20-30% of a EUR 30k booking."],
-  ["Gift route", "EUR 0.6k", "Accepted gift cost per expected new guest, before loyalty credit."],
-  ["Gift route, net", "-EUR 0.3k", "After sender loyalty lift, acquisition becomes self-funding."],
+  ["Paid / OTA route", "EUR 4.5k-EUR 7.5k", "OTA-equivalent CAC range (15-25% of a EUR 30k booking)."],
+  ["Gift route (base case)", "EUR 0.7k", "Accepted gift cost per expected new guest, with no loyalty credit applied."],
+  ["Loyalty upside (optional)", "+EUR 5.6k", "Potential sender-side uplift, shown as scenario upside only."],
 ];
 
 const valueRows = [
   ["New guest value", "6.12 x EUR 11.8k", "EUR 72.2k"],
   ["Sender loyalty lift", "25 x EUR 7.5k x 3.0pp", "EUR 5.6k"],
-  ["Gift cost", "25 x EUR 140", "-EUR 3.5k"],
+  ["Gift cost", "25 x EUR 180", "-EUR 4.5k"],
 ];
 
 export function ProposalReferralGiftModel() {
@@ -169,10 +169,10 @@ export function ProposalReferralGiftModel() {
                     <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-stone">
                       Expected value created
                     </p>
-                    <p className="mt-1 font-display text-3xl text-anthracite">EUR 74.3k</p>
+                    <p className="mt-1 font-display text-3xl text-anthracite">EUR 67.7k</p>
                   </div>
                   <p className="font-sans text-xs leading-relaxed text-stone md:max-w-xs md:text-right">
-                    EUR 72.2k new guest value + EUR 5.6k sender loyalty - EUR 3.5k accepted gift cost.
+                    Base case excludes loyalty credit: EUR 72.2k new guest value - EUR 4.5k accepted gift cost.
                   </p>
                 </div>
                 <div className="mt-4 grid gap-2 md:grid-cols-3">
@@ -204,23 +204,23 @@ export function ProposalReferralGiftModel() {
                 ))}
               </div>
               <p className="mt-3 font-sans text-[11px] leading-relaxed text-stone">
-                Underlying assumptions: EUR 30k average booking value, 25% platform revenue proxy, and EUR 11.8k referred
-                guest LTV over 24 months.
+                Underlying assumptions: EUR 30k average booking value, OTA-equivalent CAC in the EUR 4.5k-EUR 7.5k range,
+                and EUR 11.8k referred guest LTV over 24 months.
               </p>
             </div>
 
             <div className="mt-5 grid gap-3 md:grid-cols-3">
               <div className="rounded-xl border border-line/70 bg-ivory/55 p-3">
-                <p className="font-display text-2xl text-anthracite">21.2x</p>
+                <p className="font-display text-2xl text-anthracite">15.0x</p>
                 <p className="mt-1 font-sans text-xs leading-relaxed text-stone">Return on marginal experience cost</p>
               </div>
               <div className="rounded-xl border border-line/70 bg-ivory/55 p-3">
-                <p className="font-display text-2xl text-anthracite">EUR 0.6k</p>
+                <p className="font-display text-2xl text-anthracite">EUR 0.7k</p>
                 <p className="mt-1 font-sans text-xs leading-relaxed text-stone">Gift cost per new guest before loyalty credit</p>
               </div>
               <div className="rounded-xl border border-line/70 bg-ivory/55 p-3">
-                <p className="font-display text-2xl text-anthracite">-EUR 0.3k</p>
-                <p className="mt-1 font-sans text-xs leading-relaxed text-stone">Net acquisition cost after sender loyalty</p>
+                <p className="font-display text-2xl text-anthracite">+EUR 5.6k</p>
+                <p className="mt-1 font-sans text-xs leading-relaxed text-stone">Potential sender loyalty upside (not in base case)</p>
               </div>
             </div>
           </div>

@@ -29,9 +29,9 @@ const valueCards: ValueCard[] = [
     body: "Directional repeat within 24 months improves when belonging is reinforced between stays and companion context is preserved.",
   },
   {
-    title: "Adjacent revenue",
-    stat: "Mid-teens to 20s",
-    body: "Upsells in yacht, wellness, and cellar experiences land as curated conversation, supporting ARPU without hurting luxury posture.",
+    title: "Ancillary revenue uplift",
+    stat: "+15% to +20%",
+    body: "More yacht, wellness, and cellar add-ons convert through curated conversations, increasing ARPU without diluting luxury positioning.",
   },
 ];
 
