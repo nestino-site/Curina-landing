@@ -24,7 +24,7 @@ export function ProposalLuxury({ brandName }: { brandName: string }) {
             Operator-owned identity and zero third-party enrichment brokers.
           </li>
           <li className="border-l border-line pl-4">
-            Brand value compounds inside your operator envelope as the graph matures.
+            Brand value compounds inside your operator envelope as relationship memory improves.
           </li>
         </ul>
       </Reveal>

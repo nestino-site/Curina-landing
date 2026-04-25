@@ -3,62 +3,50 @@ import { Reveal } from "@/components/Reveal";
 const modelSteps = [
   {
     label: "01",
-    title: "Qualify the donor guest",
-    body: "Curina identifies current guests with high LTV, high relationship warmth, strong response history, and signs that they influence similar households.",
+    title: "Qualify the existing guest",
+    body: "Curina identifies current guests with strong advisor trust, healthy cadence, and a natural reason to offer a gift.",
   },
   {
     label: "02",
     title: "Choose the giftable experience",
-    body: "The system recommends a Le Collectionist experience the guest can offer to a friend: a private chef evening, a villa discovery weekend, a cellar moment, or a curated destination preview.",
+    body: "The system recommends a controlled Le Collectionist gesture the guest can offer to a friend: a cellar welcome, chef-signed aperitif, local preview, or curated destination note.",
   },
   {
     label: "03",
-    title: "Score the friend fit",
-    body: "Before asking, the engine estimates whether the friend's household is likely to match Le Collectionist: travel pattern, occasion, buying power, destination affinity, and social proximity.",
+    title: "Check the recipient fit",
+    body: "Before asking, the engine checks only guest-shared context: occasion, destination interest, service fit, and whether the introduction would feel welcome.",
   },
   {
     label: "04",
     title: "Route the introduction",
-    body: "The advisor gives the donor a beautiful, low-friction way to gift the experience. If the friend accepts, the handoff becomes a warm introduction, not a cold lead.",
+    body: "The advisor gives the existing guest a beautiful, low-friction way to gift the experience. If the friend accepts, the handoff becomes a warm introduction, not a cold lead.",
   },
 ];
 
-const mathRows = [
-  ["High-value guests screened", "100"],
-  ["Qualified gift donors", "28"],
-  ["Gift offers accepted", "16"],
-  ["Qualified friend introductions", "6.2"],
-  ["Intro to first stay", "24%"],
-  ["Expected new referred guests", "1.49"],
+const funnelRows = [
+  ["Screen", "100", "high-value guests"],
+  ["Gift accepted", "25", "paid gestures"],
+  ["Warm intros", "18", "25 x 72%"],
+  ["New guests", "6.12", "18 x 34%"],
 ];
 
 const qualificationSignals = [
-  ["Donor warmth", "Recent high-sentiment reply, no cadence fatigue, strong advisor trust."],
+  ["Guest warmth", "Recent warm reply, no cadence fatigue, strong advisor trust."],
   ["Gift permission", "The guest has a natural reason to give: birthday, anniversary, thank-you, or shared trip context."],
-  ["Friend likelihood", "The friend appears close enough, affluent enough, and travel-aligned enough to justify the ask."],
+  ["Recipient fit", "The friend appears close enough and travel-aligned enough from context the guest has chosen to share."],
   ["Experience fit", "The gift feels like Le Collectionist taste, not a discount or generic voucher."],
 ];
 
-const acquisitionRows = [
-  ["Total marginal experience cost", "16 x EUR 180 = EUR 2.9k"],
-  ["Expected new guests", "6.2 x 24% = 1.49"],
-  ["Gross CAC", "EUR 2.9k / 1.49 = EUR 1.9k"],
-  ["Effective CAC after sender loyalty", "(EUR 2.9k - EUR 6.3k) / 1.49 = -EUR 2.3k"],
-];
-
-const loyaltyRows = [
-  ["Sender loyalty lift", "28 donors x EUR 7.5k platform revenue x +3.0pp repeat lift = EUR 6.3k"],
-  ["Receiver LTV premium", "Referred guests carry +16% LTV, lifting 24-month platform revenue from EUR 10.1k to EUR 11.8k."],
-  ["Why receiver loyalty is higher", "The first Le Collectionist touch arrives through a trusted friend, so the relationship starts warm."],
-];
-
 const benchmarkRows = [
-  ["Public booking value proxy", "Le Collectionist average week: ~EUR 30k"],
-  ["Platform revenue proxy", "EUR 30k x 25% take-rate = EUR 7.5k first-stay revenue"],
-  ["Baseline 24-month LTV", "EUR 7.5k x 1.35 stays = EUR 10.1k"],
-  ["Referred 24-month LTV", "EUR 10.1k x 1.16 referral premium = EUR 11.8k"],
-  ["Luxury travel CAC benchmark", "EUR 500-EUR 2k+ for high-touch luxury operators"],
-  ["OTA-equivalent cost", "20-30% of EUR 30k booking = EUR 6k-EUR 9k"],
+  ["Paid / OTA route", "EUR 6k-EUR 9k", "20-30% of a EUR 30k booking."],
+  ["Gift route", "EUR 0.6k", "Accepted gift cost per expected new guest, before loyalty credit."],
+  ["Gift route, net", "-EUR 0.3k", "After sender loyalty lift, acquisition becomes self-funding."],
+];
+
+const valueRows = [
+  ["New guest value", "6.12 x EUR 11.8k", "EUR 72.2k"],
+  ["Sender loyalty lift", "25 x EUR 7.5k x 3.0pp", "EUR 5.6k"],
+  ["Gift cost", "25 x EUR 140", "-EUR 3.5k"],
 ];
 
 export function ProposalReferralGiftModel() {
@@ -73,8 +61,8 @@ export function ProposalReferralGiftModel() {
             </h3>
             <p className="mt-5 curina-prose-tight max-w-2xl">
               Curina does not randomly ask guests for referrals. It identifies the right existing customer, qualifies them
-              as a high-value donor, then suggests a specific Le Collectionist experience they can give to one friend whose
-              profile is likely to convert.
+              as a high-trust sender, then suggests a specific Le Collectionist experience they can give to one friend where
+              the context feels natural. The model only spends money after the existing guest accepts the gift offer.
             </p>
 
             <div className="mt-7 grid gap-3">
@@ -99,8 +87,8 @@ export function ProposalReferralGiftModel() {
                 Example engine recommendation
               </p>
               <p className="mt-3 font-display text-xl leading-snug text-anthracite">
-                "This guest is qualified to gift a private Le Collectionist chef evening to one friend planning a
-                milestone trip."
+                &ldquo;This guest is qualified to gift a discreet Le Collectionist cellar welcome to one friend planning a
+                milestone trip.&rdquo;
               </p>
               <div className="mt-4 grid gap-3">
                 {qualificationSignals.map(([label, body]) => (
@@ -125,7 +113,7 @@ export function ProposalReferralGiftModel() {
                   strokeDasharray="7 9"
                 />
                 {[
-                  [150, 102, "Donor Fit"],
+                  [150, 102, "Sender Fit"],
                   [360, 62, "Experience"],
                   [570, 102, "Friend Fit"],
                   [570, 278, "Gift Sent"],
@@ -161,81 +149,78 @@ export function ProposalReferralGiftModel() {
 
             <div className="mt-5 rounded-2xl border border-line/70 bg-ivory/65 p-4">
               <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-stone">
-                Cohort math: 100 current high-value guests
+                Referral economics: 100 current high-value guests
               </p>
-              <div className="mt-4 divide-y divide-line/70">
-                {mathRows.map(([label, value]) => (
-                  <div key={label} className="flex items-center justify-between gap-4 py-2 font-sans text-sm">
-                    <span className="text-stone">{label}</span>
-                    <span className="text-right font-medium text-anthracite">{value}</span>
+              <p className="mt-2 font-sans text-xs leading-relaxed text-stone">
+                The paid action is only the accepted gift. If a guest does not accept, Curina spends nothing.
+              </p>
+              <div className="mt-4 grid gap-2 sm:grid-cols-4">
+                {funnelRows.map(([label, value, note]) => (
+                  <div key={label} className="rounded-xl border border-line/70 bg-ivory/60 p-3">
+                    <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-stone">{label}</p>
+                    <p className="mt-1 font-display text-2xl text-anthracite">{value}</p>
+                    <p className="mt-1 font-sans text-xs leading-relaxed text-stone">{note}</p>
                   </div>
                 ))}
               </div>
               <div className="mt-4 rounded-xl border border-accent/25 bg-accent/5 p-4">
-                <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-stone">Expected value created</p>
-                <p className="mt-1 font-display text-3xl text-anthracite">EUR 21k</p>
-                <p className="mt-2 font-sans text-xs leading-relaxed text-stone">
-                  (1.49 referred guests x EUR 11.8k referred LTV) + EUR 6.3k sender loyalty lift - EUR 2.9k marginal
-                  experience cost. This excludes softer brand equity and future second-degree referrals.
-                </p>
+                <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                  <div>
+                    <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-stone">
+                      Expected value created
+                    </p>
+                    <p className="mt-1 font-display text-3xl text-anthracite">EUR 74.3k</p>
+                  </div>
+                  <p className="font-sans text-xs leading-relaxed text-stone md:max-w-xs md:text-right">
+                    EUR 72.2k new guest value + EUR 5.6k sender loyalty - EUR 3.5k accepted gift cost.
+                  </p>
+                </div>
+                <div className="mt-4 grid gap-2 md:grid-cols-3">
+                  {valueRows.map(([label, formula, value]) => (
+                    <div key={label} className="rounded-lg border border-line/70 bg-ivory/60 p-3">
+                      <p className="font-sans text-xs font-medium text-anthracite">{label}</p>
+                      <p className="mt-1 font-sans text-[11px] leading-relaxed text-stone">{formula}</p>
+                      <p className="mt-2 font-display text-xl text-anthracite">{value}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
             <div className="mt-5 rounded-2xl border border-line/70 bg-ivory/65 p-4">
               <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-stone">
-                External benchmark comparison
+                Benchmark comparison
               </p>
-              <div className="mt-3 divide-y divide-line/70">
-                {benchmarkRows.map(([label, value]) => (
-                  <div key={label} className="flex items-start justify-between gap-4 py-2 font-sans text-sm">
-                    <span className="max-w-[48%] text-stone">{label}</span>
-                    <span className="max-w-[52%] text-right font-medium text-anthracite">{value}</span>
+              <p className="mt-2 font-sans text-xs leading-relaxed text-stone">
+                The question is simple: what does it cost to create one new high-value guest?
+              </p>
+              <div className="mt-4 grid gap-2 md:grid-cols-3">
+                {benchmarkRows.map(([label, value, note]) => (
+                  <div key={label} className="rounded-xl border border-line/70 bg-ivory/60 p-3">
+                    <p className="font-sans text-[10px] uppercase tracking-[0.14em] text-stone">{label}</p>
+                    <p className="mt-1 font-display text-2xl text-anthracite">{value}</p>
+                    <p className="mt-1 font-sans text-xs leading-relaxed text-stone">{note}</p>
                   </div>
                 ))}
               </div>
               <p className="mt-3 font-sans text-[11px] leading-relaxed text-stone">
-                Benchmarks use public luxury travel ranges, public Le Collectionist booking-value proxies, and the common
-                referral finding that referred customers show roughly +16% LTV versus non-referred customers.
+                Underlying assumptions: EUR 30k average booking value, 25% platform revenue proxy, and EUR 11.8k referred
+                guest LTV over 24 months.
               </p>
-            </div>
-
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <div className="rounded-2xl border border-line/70 bg-ivory/65 p-4">
-                <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-stone">CAC math</p>
-                <div className="mt-3 divide-y divide-line/70">
-                  {acquisitionRows.map(([label, value]) => (
-                    <div key={label} className="py-2">
-                      <p className="font-sans text-xs font-medium text-anthracite">{label}</p>
-                      <p className="mt-1 font-sans text-xs leading-relaxed text-stone">{value}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className="rounded-2xl border border-line/70 bg-ivory/65 p-4">
-                <p className="font-sans text-[10px] uppercase tracking-[0.16em] text-stone">Loyalty math</p>
-                <div className="mt-3 divide-y divide-line/70">
-                  {loyaltyRows.map(([label, value]) => (
-                    <div key={label} className="py-2">
-                      <p className="font-sans text-xs font-medium text-anthracite">{label}</p>
-                      <p className="mt-1 font-sans text-xs leading-relaxed text-stone">{value}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
 
             <div className="mt-5 grid gap-3 md:grid-cols-3">
               <div className="rounded-xl border border-line/70 bg-ivory/55 p-3">
-                <p className="font-display text-2xl text-anthracite">7.3x</p>
+                <p className="font-display text-2xl text-anthracite">21.2x</p>
                 <p className="mt-1 font-sans text-xs leading-relaxed text-stone">Return on marginal experience cost</p>
               </div>
               <div className="rounded-xl border border-line/70 bg-ivory/55 p-3">
-                <p className="font-display text-2xl text-anthracite">EUR 1.9k</p>
-                <p className="mt-1 font-sans text-xs leading-relaxed text-stone">Gross CAC per new guest</p>
+                <p className="font-display text-2xl text-anthracite">EUR 0.6k</p>
+                <p className="mt-1 font-sans text-xs leading-relaxed text-stone">Gift cost per new guest before loyalty credit</p>
               </div>
               <div className="rounded-xl border border-line/70 bg-ivory/55 p-3">
-                <p className="font-display text-2xl text-anthracite">-EUR 2.3k</p>
-                <p className="mt-1 font-sans text-xs leading-relaxed text-stone">Effective CAC after sender loyalty</p>
+                <p className="font-display text-2xl text-anthracite">-EUR 0.3k</p>
+                <p className="mt-1 font-sans text-xs leading-relaxed text-stone">Net acquisition cost after sender loyalty</p>
               </div>
             </div>
           </div>

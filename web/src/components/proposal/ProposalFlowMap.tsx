@@ -15,19 +15,19 @@ type ExpandableNode = {
 const inputs: ExpandableNode[] = [
   {
     id: "whispers",
-    title: "Whispers",
+    title: "Staff Notes",
     subtitle: "Chef, Driver, Gardener, Riding Coach, Travel Advisor",
-    summary: "One-tap signal capture from frontline staff.",
+    summary: "Lightweight memory capture from frontline staff.",
     details:
-      "One tap, one sentence from any role on shift. Chef, driver, gardener, riding coach, travel advisor - each observation lands in the graph in under fifteen seconds with no form, no category, no tag. The LLM pipeline handles structuring.",
+      "One sentence from any role on shift. Chef, driver, gardener, riding coach, travel advisor - each service-relevant note is structured without asking staff to fill out heavy forms.",
   },
   {
     id: "behavior",
-    title: "Online Behavior",
-    subtitle: "Dwell, abandoned searches, filter deltas",
-    summary: "High-intent digital traces with context.",
+    title: "Declared Intent",
+    subtitle: "Shortlists, enquiries, saved preferences",
+    summary: "Planning signals the guest has chosen to share.",
     details:
-      "Browsing dwell, abandoned searches, filter changes between sessions, device shifts, email reply latency. A search paused on Kyoto for three minutes is more signal than a direct booking inquiry. Hard refusals are weighted identically to strong positive signals.",
+      "Shortlists, direct enquiries, saved preferences, and explicit refusals are read together. A 'not this' from the guest is treated as seriously as a positive preference, because restraint is part of luxury service.",
   },
   {
     id: "experience",
@@ -35,7 +35,7 @@ const inputs: ExpandableNode[] = [
     subtitle: "Stays, declines, outcomes, corrections",
     summary: "Every accepted or rejected gesture feeds learning.",
     details:
-      "Every stay, every declined gesture, every un-booked shortlist. A slow reply is cadence data; an ignored suggestion is a negative embedding. Silent corrections from misfired surprises also feed the model.",
+      "Every stay, declined gesture, and un-booked shortlist informs future restraint. Explicit corrections and advisor judgment matter more than trying to infer too much from silence.",
   },
   {
     id: "companions",
@@ -43,26 +43,26 @@ const inputs: ExpandableNode[] = [
     subtitle: "Partner, family, friends, decision roles",
     summary: "Group context before personalization.",
     details:
-      "Partner, children, parents, recurring travel companions - each with their own profile node. The edges between nodes carry decision roles: who chooses the wine, who selects the destination, whose silence signals discomfort. The group's experience is the composition of its members.",
+      "Partner, family, friends, and recurring travel companions are remembered only where they affect service: rooming, food, access needs, planning responsibilities, and preferences the group has made clear.",
   },
 ];
 
 const engineOne: ExpandableNode = {
   id: "engine-1",
-  title: "AI Engine 1 - Profile Builder",
-  subtitle: "Extraction and graph write layer",
-  summary: "Turns raw fragments into a living taste graph.",
+  title: "AI Engine 1 - Memory Builder",
+  subtitle: "Structuring and stewardship layer",
+  summary: "Turns guest-shared context into a careful service memory.",
   details:
-    "An NLP pipeline extracts entities, preferences, constraints, and companion relationships from each raw input. It embeds taste vectors with configurable half-lives so stale signals decay gracefully. When recent inputs diverge from the historical profile, a drift flag surfaces for the concierge to address rather than for the model to guess about.",
+    "An NLP pipeline structures preferences, constraints, and companion context from service notes and guest-approved planning inputs. Stale signals decay gracefully, and conflicting context is surfaced to the advisor rather than guessed about.",
 };
 
 const profileNode: ExpandableNode = {
   id: "profile",
-  title: "Living Profile",
-  subtitle: "Always-on guest state",
-  summary: "Preferences, constraints, companion edges, and cadence state.",
+  title: "Relationship Memory",
+  subtitle: "Draft guest context",
+  summary: "Preferences, constraints, group context, and cadence state.",
   details:
-    "A unified graph for this guest: preference embeddings, hard nos, companion edges with decision-role weights, life-phase inferences (flagged for human verification before any outbound action), current cadence state, and taste trajectory (stable / emerging / drifting). Never finalized - always in draft.",
+    "A draft record for this guest: preferences, hard nos, group context, planning responsibilities, current cadence state, and taste trajectory. Sensitive or uncertain context requires human verification before any outbound action.",
 };
 
 const engineTwo: ExpandableNode = {
@@ -71,7 +71,7 @@ const engineTwo: ExpandableNode = {
   subtitle: "Scoring and governance layer",
   summary: "Scores candidates and enforces luxury-safe gates.",
   details:
-    "Scores every candidate trigger on three axes: ROI (estimated repeat probability lift or referral value), action cost (delivery complexity, sourcing effort, staff time), and felt customer value (projected emotional resonance based on profile depth). Then applies four gates: cadence governor (hard ceiling per quarter), sensitivity gate (life-phase inferences need human sign-off), architectural fit (does this continue the existing narrative?), and staff-voice adapter (routes to the right human, drafts in their idiom).",
+    "Scores every candidate trigger on three axes: ROI, action cost, and felt customer value. Then applies four gates: cadence governor, sensitivity review, relationship fit, and staff-voice adapter, so the final touch feels like service rather than surveillance.",
 };
 
 function ExpandPanel({ show, text }: { show: boolean; text: string }) {
@@ -187,7 +187,7 @@ export function ProposalFlowMap() {
       },
       {
         title: "Feedback Loop",
-        body: "Accept, decline, delay, and response warmth write back into the profile.",
+        body: "Accept, decline, delay, and advisor judgment improve the relationship memory.",
       },
       {
         title: "Metric Delta",
@@ -225,22 +225,22 @@ export function ProposalFlowMap() {
         </div>
       </motion.div>
 
-      <Connector label="NLP pipeline" reduce={reduce} />
+      <Connector label="Structuring layer" reduce={reduce} />
 
       <ToggleNode
         node={engineOne}
         tone="engine"
-        stepLabel="Step 02 · Profile Builder"
+        stepLabel="Step 02 · Memory Builder"
         active={expanded === engineOne.id}
         onToggle={() => setExpanded((prev) => (prev === engineOne.id ? null : engineOne.id))}
       />
 
-      <Connector label="Taste graph" reduce={reduce} />
+      <Connector label="Relationship memory" reduce={reduce} />
 
       <ToggleNode
         node={profileNode}
         tone="profile"
-        stepLabel="Step 03 · Living Profile"
+        stepLabel="Step 03 · Relationship Memory"
         active={expanded === profileNode.id}
         onToggle={() => setExpanded((prev) => (prev === profileNode.id ? null : profileNode.id))}
       />
@@ -261,7 +261,7 @@ export function ProposalFlowMap() {
           <span className="rounded-sm border border-line bg-ivory px-2 py-1 font-sans text-xs text-stone">Felt Value</span>
         </div>
         <p className="mt-3 font-sans text-xs uppercase tracking-[0.11em] text-stone">
-          Gates: Cadence · Sensitivity · Architectural Fit · Staff Voice
+          Gates: Cadence · Sensitivity · Relationship Fit · Staff Voice
         </p>
       </div>
 

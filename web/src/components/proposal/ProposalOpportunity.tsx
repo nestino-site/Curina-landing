@@ -11,7 +11,7 @@ const valueCards: ValueCard[] = [
   {
     title: "New acquisition",
     stat: "~25%",
-    body: "Trust-path introductions through the private gifting graph can bring new high-value guests without cold acquisition language.",
+    body: "Trust-path introductions through private gifting can bring new high-value guests without cold acquisition language.",
   },
   {
     title: "Brand deepening",

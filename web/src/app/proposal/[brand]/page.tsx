@@ -91,7 +91,7 @@ export default async function ProposalBrandPage({ params }: Props) {
       >
         <Reveal>
           <h2 className="font-display text-[clamp(1.65rem,3.4vw,2.5rem)] text-anthracite leading-tight max-w-3xl">
-            A dual-engine AI flow: profile first, orchestration second.
+            A dual-engine AI flow: relationship memory first, orchestration second.
           </h2>
         </Reveal>
         <Reveal delay={0.08}>
@@ -101,9 +101,9 @@ export default async function ProposalBrandPage({ params }: Props) {
         </Reveal>
         <Reveal delay={0.12}>
           <p className="mt-8 curina-prose-tight max-w-3xl">
-            Engine one continuously converts unstructured staff and digital inputs into a living profile; engine two evaluates
+            Engine one turns guest-shared context and staff memory into a careful relationship record; engine two evaluates
             candidate gestures by ROI, action cost, and felt customer value, then routes only high-fit actions through human
-            senders while feeding real outcomes back into profile quality.
+            senders while feeding real outcomes back into relationship quality.
           </p>
         </Reveal>
       </SectionShell>
@@ -131,7 +131,7 @@ export default async function ProposalBrandPage({ params }: Props) {
         id="luxury"
         sectionNumber="05"
         kicker={<Kicker>Luxury preserved</Kicker>}
-        meta="The operating rules that protect brand posture while scaling intelligence."
+        meta="The operating rules that protect brand posture while scaling relationship memory."
       >
         <ProposalLuxury brandName={entry.name} />
       </SectionShell>
