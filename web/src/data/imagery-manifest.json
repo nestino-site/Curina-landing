@@ -1,0 +1,53 @@
+{
+  "policy": "Editorial imagery is local AI-generated stills under /public/editorial only. No stock remote URLs in production pages.",
+  "assets": [
+    {
+      "id": "hero-brand-layer",
+      "src": "/editorial/curina-hero-brand-layer.png",
+      "source": "AI-generated editorial hero still (project tooling; layered with animated linen sheen in HeroTexture)",
+      "license": "Use within Curina properties",
+      "replacementPriority": 1,
+      "usage": ["home-hero"]
+    },
+    {
+      "id": "hero-intelligence-layer-ai",
+      "src": "/editorial/curina-hero-intelligence-layer.png",
+      "source": "AI-generated (project tooling); alternate hero diagram",
+      "license": "Use within Curina properties; regenerate for final brand lock",
+      "replacementPriority": 2,
+      "usage": ["home-hero-alt"]
+    },
+    {
+      "id": "abstract-linen-ai",
+      "src": "/editorial/curina-abstract-linen.png",
+      "source": "AI-generated (project tooling)",
+      "license": "Use within Curina properties; regenerate for final brand lock",
+      "replacementPriority": 2,
+      "usage": ["system-signal", "impact-hero"]
+    },
+    {
+      "id": "taste-graph-abstract-ai",
+      "src": "/editorial/curina-taste-graph-abstract.png",
+      "source": "AI-generated (project tooling)",
+      "license": "Use within Curina properties; regenerate for final brand lock",
+      "replacementPriority": 2,
+      "usage": ["system-graph", "impact-ops"]
+    },
+    {
+      "id": "hands-notecard-ai",
+      "src": "/editorial/curina-hands-notecard.png",
+      "source": "AI-generated (project tooling)",
+      "license": "Use within Curina properties; regenerate for final brand lock",
+      "replacementPriority": 2,
+      "usage": ["home-delivery"]
+    },
+    {
+      "id": "tropical-fruits-chef-kitchen",
+      "src": "/editorial/tropical-fruits-chef-kitchen.png",
+      "source": "Reference still (project asset)",
+      "license": "Use within Curina properties; replace if brand requires fully synthetic imagery",
+      "replacementPriority": 2,
+      "usage": ["home-system-example", "system-sensory-example"]
+    }
+  ]
+}

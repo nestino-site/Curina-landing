@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ivory: #f5f1ea;
+  --color-bone: #e8e2d6;
+  --color-anthracite: #1c1b17;
+  --color-stone: #6b665c;
+  --color-accent: #5c2b29;
+  --color-line: rgba(28, 27, 23, 0.12);
+  --color-line-strong: rgba(28, 27, 23, 0.22);
+  --color-grid: rgba(28, 27, 23, 0.06);
+  --color-signal-soft: rgba(92, 43, 41, 0.38);
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter-tight), system-ui, -apple-system, sans-serif;
+
+  --spacing-gutter: 2rem;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: min(100%, 80rem);
+  padding-inline: 1.5rem;
+  @media (width >= 64rem) {
+    padding-inline: var(--spacing-gutter);
+  }
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-anthracite);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(92, 43, 41, 0.12);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Typography rhythm for marketing pages */
+.curina-prose-tight {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-stone);
+}
+
+@media (width >= 48rem) {
+  .curina-prose-tight {
+    font-size: 1rem;
+    line-height: 1.62;
+  }
+}
+
+.curina-measure {
+  max-width: 36rem;
+}
+
+.curina-example-card {
+  border: 1px solid var(--color-line);
+  background: rgba(245, 241, 234, 0.65);
+}
+
+@utility kicker {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+}
+
+@utility section-rule {
+  border-top: 1px solid var(--color-line);
+}
+
+@utility num-oldstyle {
+  font-variant-numeric: oldstyle-nums;
+}
+
+@utility num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
